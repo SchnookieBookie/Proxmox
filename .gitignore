@@ -1,0 +1,6 @@
+*.xml
+!*.sanitized.xml
+*.key
+*.pem
+*secret*
+*.env
