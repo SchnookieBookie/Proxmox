@@ -1,13 +1,13 @@
-# Proxmox
+# Proxmox VE – Vzdělávací materiál a modelové síťové řešení
 
-Modelové síťové řešení na Proxmox VE: dvě pobočky, VLAN, pfSense, PBS.
+Výukový a experimentální maturitní projekt zaměřený na prozkoumání možností virtualizační platformy **Proxmox VE** v oblasti síťové infrastruktury, bezpečnosti, zálohování a monitoringu, doplněný o praktické úlohy pro vzdělávací účely.
 
-## Struktura
-- docs/ – průběžná dokumentace
-- diagrams/ – diagramy (.drawio a .png)
-- configs/ – konfigurace Proxmoxu a pfSense (očištěné)
-- screenshots/ – důkazy průběhu
-- tasks/ – úlohy a návody pro studenty SŠ
+## Struktura repozitáře
+* **`dokumentace/`** – průběžný vývojový deník (`denik.md`), návrh řešení a přehled řešených problémů.
+* **`diagramy/`** – síťová topologie a komunikační toky (`.drawio` a `.png`).
+* **`konfigurace/`** – exportované a očištěné konfigurační soubory (`proxmox/`, `pbs/`, `pfsense/`, `librenms/`).
+* **`snimky-obrazovky/`** – obrazové důkazy stavu konfigurace a testování.
+* **`ulohy/`** – praktické laboratorní úlohy a návody pro studenty SŠ.
 
-## Stav
-Viz docs/ (poslední měsíc nahoře).
+## Průběh a stav projektu
+Aktuální stav implementace a chronologický záznam postupu prací najdete v souboru **[`dokumentace/denik.md`](dokumentace/denik.md)** (nejnovější záznamy jsou vždy nahoře).
