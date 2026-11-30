@@ -1,0 +1,39 @@
+auto lo
+iface lo inet loopback
+
+iface enp0s31f6 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+        address 192.168.0.200/24
+        gateway 192.168.0.1
+        bridge-ports enp0s31f6
+        bridge-stp off
+        bridge-fd 0
+        post-up   iptables -t nat -A POSTROUTING -s '100.64.0.0/10' -o vmbr0 -j MASQUERADE
+        post-down iptables -t nat -D POSTROUTING -s '100.64.0.0/10' -o vmbr0 -j MASQUERADE
+
+auto vmbr1
+iface vmbr1 inet manual
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+        bridge-vlan-aware yes
+        bridge-vids 2-4094
+#Pobočka 1 - VLAN trunk
+
+auto vmbr2
+iface vmbr2 inet manual
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+        bridge-vlan-aware yes
+        bridge-vids 2-4094
+
+auto vmbr3
+iface vmbr3 inet manual
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+
+source /etc/network/interfaces.d/*

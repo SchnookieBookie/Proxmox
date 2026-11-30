@@ -1,0 +1,4 @@
+Name              Type     Status           Total            Used       Available        %
+PBS-Backup         pbs     active       960302096         1429424       910018248    0.15%
+local              dir     active        98497780         5591028        87857204    5.68%
+local-lvm      lvmthin     active       832884736        13326155       819558580    1.60%
