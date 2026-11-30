@@ -2,19 +2,57 @@
 
 ---
 
+## 30.11.2026: Zavedení verzování (GitHub) a snímek stavu konfigurace
+
+**Co se udělalo**
+- Dokončení GitHub repozitáře se strukturou pro dokumentaci, diagramy, konfigurace a výukové úlohy, včetně `.gitignore` proti nahrání citlivých dat.
+- Proveden export, sanitizace (nahrazení hesel, hashů, klíčů a otisků slovem `REDACTED`) a uložení kompletního stavu infrastruktury do složky `konfigurace/` pod datem `30.11.2026` jako výchozího bodu pro další vývoj.
+
+**Co funguje (k 30. 11. 2026)**
+- Proxmox VE, PBS (VM 120), dvě pfSense (VM 101, 102), šest stálých LXC (`201–203`, `211–213`) a dočasný testovací CT `204`.
+- VLAN a SDN VNety, trunky, izolovaná transitní síť `vmbr3` (`10.255.0.0/29`).
+- DHCP, DNS a firewall pravidla na všech šesti VLAN, otestováno z kontejnerů.
+- Plánovaný Backup Job v Proxmoxu, Prune Job (denně 3:00; 7 denních, 4 týdenní, 3 měsíční) a Garbage Collection (soboty 4:00) v PBS.
+- Snapshoty VM 101 a 102, export a sanitizace konfigurací v GitHub repozitáři.
+- Vzdálený přístup přes Tailscale.
+
+**Co nefunguje nebo zbývá (k 30. 11. 2026)**
+- Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2 (pravidla mezi pobočkami zatím nepřenášejí provoz).
+- Monitoring přes LibreNMS (plánováno jako VM 103) a protokol SNMP.
+- Verification Job v PBS (pravidelná kontrola integrity záloh).
+- Úložiště ZFS (rozdělení 1TB SSD na logické oddíly pro PBS a ZFS pool).
+- Proxmox Firewall, RBAC a API tokeny (zabezpečení hypervizoru).
+- Úlohy a návody pro studenty 3. a 4. ročníku SŠ, studijní materiál a video.
+
+---
+
 ## 20.11.2026 až 24.11.2026: Návrh dokumentu, diagramy, příprava
 
 **Co se udělalo**
 - Sepsán dokument návrhu (architektura, adresace, technologie a zdůvodnění, firewall politika, zálohování, monitoring, cvičení, stav realizace).
 - Rozpracovány diagramy: topologie a povolené toky mezi VLAN.
 
+**Co funguje (k 24. 11. 2026)**
+- Kompletní architektura obou poboček (Proxmox VE, PBS VM 120, pfSense B1/B2, LXC kontejnery `201–204` a `211–213`).
+- Plně izolovaná segmentace všech 6 VLAN podsítí ověřená testy (`ping`, `curl`, `nslookup`).
+- Funkční zálohování VM a kontejnerů do PBS (`PBS-Backup`).
+- Dokumentace návrhu řešení a rozpracovaná schémata topologie a toků.
+
+**Co nefunguje nebo zbývá (k 24. 11. 2026)**
+- Plánované automatické zálohování (Backup Job), retenční politika (Prune) a Garbage Collection v PBS.
+- Verzování a sanitizovaný export konfigurací na GitHubu.
+- Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2.
+- Monitoring přes LibreNMS (VM 103) + SNMP, Verification Job v PBS, úložiště ZFS.
+- Proxmox Firewall, RBAC a API tokeny.
+- Výukové úlohy a návody pro studenty SŠ.
+
 ---
 
 ## 20.11.2026: LXC kontejnery a testy segmentace
 
 **Co se udělalo**
-- Stažena šablona `debian-12-standard`. Vytvořen CT 201, dočasně na `vmbr0` kvůli instalaci balíčků. Nainstalováno: nginx, curl, iperf3, iputils-ping, dnsutils (iperf3 jako démon: ne).
-- Kontejner 201 naklonován na 202, 203, 211, 212, 213. Každému nastaven VNet, statická IP, brána a DNS (pfSense). Stránka nginx vrací hostname stroje.
+- Stažena šablona `debian-12-standard`. Vytvořen CT 201, dočasně na `vmbr0` kvůli instalaci balíčků. Nainstalováno: `nginx`, `curl`, `iperf3`, `iputils-ping`, `dnsutils` (`iperf3` jako démon: ne).
+- Kontejner 201 naklonován na 202, 203, 211, 212, 213 (a dočasný testovací CT 204). Každému nastaven VNet, statická IP, brána a DNS (pfSense). Stránka `nginx` vrací hostname stroje.
 - Kontejnery 201 a 202 přepnuty na DHCP, dostaly `10.1.10.100` a `10.1.20.100`.
 
 **Testy**
@@ -28,7 +66,21 @@
 | 202: ping vlastní brány prošel, `curl` na 203 blokován | podle návrhu |
 | 203: ping brány, `nslookup b1-users.lab.internal` | prošlo |
 
-**Zálohování:** ruční běh Backup Job (Run now): obě pfSense a všechny kontejnery jsou v PBS (datastore `pbs-backup`). Vzájemný ping WAN adres pfSense funguje.
+**Zálohování:** ruční běh Backup Job (Run now): obě pfSense a všechny kontejnery jsou v PBS (datastore `PBS-Backup`). Vzájemný ping transitních WAN adres pfSense funguje.
+
+**Co funguje (k 20. 11. 2026)**
+- Virtualizační infrastruktura Proxmox VE, pfSense B1 (VM 101) a B2 (VM 102), PBS (VM 120).
+- Všechny testovací LXC kontejnery (`201–204`, `211–213`) s lokálním webovým serverem `nginx`.
+- Segmentace a pravidla firewallu mezi VLAN uvnitř jednotlivých poboček (ověřeno testy).
+- Vzájemná dosažitelnost WAN rozhraní pfSense v transitní síti `10.255.0.0/29` (`vmbr3`).
+- První ruční záloha všech VM a CT do PBS.
+
+**Co nefunguje nebo zbývá (k 20. 11. 2026)**
+- Automatické plánování záloh (Backup Job), Prune Job, Garbage Collection a Verification Job v PBS.
+- Dokument návrhu řešení a síťové diagramy.
+- Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2.
+- Monitoring LibreNMS + SNMP, úložiště ZFS, Proxmox Firewall + RBAC + API.
+- GitHub repozitář se snímkem konfigurací a úlohy pro studenty SŠ.
 
 ---
 
@@ -45,9 +97,21 @@
 - **Řešení:** Cleanup přesunut na konec. Ověřeno výpisem `pfctl -sr`.
 - **Poučení:** u každého rozhraní kontrolovat pořadí.
 
+**Co funguje (k 19. 11. 2026)**
+- Základní síťová vrstva Proxmoxu (`vmbr0–vmbr3`, SDN zóny `b1` a `b2`, VNety).
+- Obě instance pfSense (VM 101, 102) se správným pořadím pravidel firewallu (`default deny`, aliasy, zabezpečený management přístup na `OPT1`).
+- DHCP servery (pro `USERS10` a `GUESTS20`) a lokální DNS Resolver (`lab.internal`).
+
+**Co nefunguje nebo zbývá (k 19. 11. 2026)**
+- Testovací LXC kontejnery pro reálné ověření pravidel provozu mezi VLAN.
+- Konfigurace zálohování na Proxmox Backup Serveru (VM 120).
+- Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2.
+- Monitoring LibreNMS + SNMP, úložiště ZFS, Proxmox Firewall + RBAC + API.
+- Dokumentace, diagramy, GitHub repozitář a úlohy pro studenty SŠ.
+
 ---
 
-## 18.11.2026 : VLAN, DHCP, DNS, SDN
+## 18.11.2026: VLAN, DHCP, DNS, SDN
 
 **Co se udělalo**
 - Bridge `vmbr1` a `vmbr2` nastaveny jako VLAN-aware. SDN zóny `b1` a `b2` (VLAN) a šest VNetů (`b1v10`, `b1v20`, `b1v30`, `b2v110`, `b2v120`, `b2v130`).
@@ -68,31 +132,26 @@
 | Ping na bránu jiné VLAN prošel | cíl `This firewall` zahrnuje všechny adresy firewallu | cíl změněn na `<VLAN> address` |
 | Pravidla vytvořená na záložce LAN | LAN je rodič trunku a nic nepřijímá | přesunuta na záložky VLAN |
 | V kontejneru nefunguje `ping` | minimální šablona Debian 12 | `apt install iputils-ping` |
-| `apt update` visí na `Ign` | v kontejneru na `vmbr0` nefungoval DNS | změna DNS v kontejneru
+| `apt update` visí na `Ign` | v kontejneru na `vmbr0` nefungoval DNS | změna DNS v kontejneru |
+
+**Co funguje (k 18. 11. 2026)**
+- Linux bridges `vmbr0–vmbr3` (s podporou VLAN-aware na `vmbr1` a `vmbr2`).
+- SDN zóny `b1` a `b2` a všech šest VNetů (`b1v10–30`, `b2v110–130`).
+- VLAN rozhraní na obou pfSense (`vtnet1.10` až `vtnet1.130`), DHCP servery a lokální DNS Resolver (`lab.internal`).
+
+**Co nefunguje nebo zbývá (k 18. 11. 2026)**
+- Kompletní firewall politika na pfSense (aliasy, `default deny`, omezení managementu na `OPT1`).
+- Vytvoření testovacích LXC kontejnerů.
+- Konfigurace zálohování na PBS (VM 120).
+- Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2.
+- Monitoring LibreNMS + SNMP, úložiště ZFS, Proxmox Firewall + RBAC + API.
+- Dokumentace, diagramy, GitHub repozitář a úlohy pro studenty SŠ.
 
 ---
 
-## Co funguje (k 26. 11. 2026)
-
-- Proxmox VE, PBS (VM 120), dvě pfSense (VM 101, 102), šest LXC.
-- VLAN a SDN VNety, trunky, izolovaná transit síť `vmbr3`.
-- DHCP, DNS a firewall pravidla na všech šesti VLAN, otestováno z kontejnerů.
-- Ruční záloha všech VM a kontejnerů do PBS, Prune Job a Garbage Collection vytvořeny.
-- Plánovaný Backup Job (denní, týdenní, třítýdenní)
-- Snapshoty VM 101 a 102 a export XML z pfSense.
-- Vzdálený přístup přes Tailscale.
-
-## Co nefunguje nebo zbývá
-
-- WireGuard mezi pobočkami (pravidla do druhé pobočky zatím nic nedělají).
-- SNMP a LibreNMS.
-- Verification Job. Hodnoty retence nejsou nastaveny.
-- ZFS mirror v PBS (plán).
-- Úlohy a návody pro studenty 3. a 4. ročníku SŠ, studijní materiál a video.
-
 ## Plán na prosinec
 
-1. WireGuard, pravidla na rozhraní tunelu, test mezi pobočkami.
-2. Plánovaný Backup Job, retence, Verification Job.
-3. Rozhodnutí o technologiích s vedoucím, první úloha pro SŠ.
-4. Aktualizace dokumentace a značka `2026-12`.
+1. Nasazení WireGuard tunelu mezi B1 a B2, úprava směrování a pravidel na rozhraní tunelu, otestování komunikace mezi pobočkami.
+2. Nastavení Verification Jobu v PBS a vytvoření ZFS poolu na vyčleněném oddílu 1TB disku.
+3. Zabezpečení Proxmox VE (Proxmox Firewall, RBAC role a API token) a nasazení monitoringu LibreNMS (VM 103) + SNMP.
+4. Příprava praktických úloh pro studenty SŠ a aktualizace dokumentace (tag `2026-12`).
