@@ -14,7 +14,7 @@
 - DHCP, DNS a firewall pravidla na všech šesti VLAN, otestováno z kontejnerů.
 - Plánovaný Backup Job v Proxmoxu, Prune Job (denně 3:00; 7 denních, 4 týdenní, 3 měsíční) a Garbage Collection (soboty 4:00) v PBS.
 - Snapshoty VM 101 a 102, export a sanitizace konfigurací v GitHub repozitáři.
-- Vzdálený přístup přes Tailscale.
+- Vzdálený přístup přes Tailscale pro demonstraci projektu při kontrolních bodech.
 
 **Co nefunguje nebo zbývá (k 30. 11. 2026)**
 - Site-to-site VPN tunel WireGuard mezi pobočkami B1 a B2 (pravidla mezi pobočkami zatím nepřenášejí provoz).
