@@ -4,7 +4,7 @@ Výukový a experimentální maturitní projekt zaměřený na prozkoumání mo�
 
 ## Struktura repozitáře
 * **`dokumentace/`** – průběžný vývojový deník (`denik.md`), návrh řešení a přehled řešených problémů.
-* **`diagramy/`** – schémata síťové topologie a komunikačních toků (`.drawio` a `.png`).
+* **`diagramy/`** – schémata síťové topologie a komunikačních toků (`.png`).
 * **`konfigurace/`** – exportované a očištěné konfigurační soubory (`proxmox/`, `pbs/`, `pfsense/`, `librenms/`) členěné podle data pořízení.
 * **`snimky-obrazovky/`** – obrazové důkazy stavu konfigurace a testování.
 * **`ulohy/`** – praktické laboratorní úlohy a návody pro studenty SŠ.
