@@ -1,0 +1,12 @@
+[Unit]
+Description=NAT bypass pro premostovany provoz (Tailscale + PVE Firewall)
+After=tailscaled.service pve-firewall.service
+PartOf=tailscaled.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/nat-bridge-bypass.sh
+
+[Install]
+WantedBy=multi-user.target tailscaled.service

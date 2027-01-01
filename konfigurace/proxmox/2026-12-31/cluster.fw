@@ -1,0 +1,15 @@
+[OPTIONS]
+
+enable: 1
+
+[ALIASES]
+
+local_network 192.168.0.110
+
+[RULES]
+
+IN ACCEPT -i tailscale0 -p tcp -dport 8006 -log nolog # PVE GUI přes Tailscale
+IN ACCEPT -source dc/admin_laptop -p icmp -log nolog -icmp-type echo-request # Ping z admin laptopu
+IN ACCEPT -source dc/admin_laptop -p tcp -dport 22 -log nolog # SSH z admin laptopu
+IN ACCEPT -source dc/admin_laptop -p tcp -dport 8006 -log nolog # PVE GUI z admin laptopu
+

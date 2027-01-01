@@ -1,0 +1,11 @@
+[OPTIONS]
+
+enable: 1
+
+[RULES]
+
+IN ACCEPT -source 192.168.0.200 -p tcp -dport 80 -log nolog # LibreNMS GUI přes Tailscale
+IN ACCEPT -source 192.168.0.110 -p icmp -log nolog -icmp-type echo-request # Ping z admin laptopu
+IN ACCEPT -source 192.168.0.110 -p tcp -dport 22 -log nolog # SSH z admin laptopu
+IN ACCEPT -source 192.168.0.110 -p tcp -dport 80 -log nolog # LibreNMS GUI z admin laptopu
+

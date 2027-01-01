@@ -1,0 +1,227 @@
+﻿+--------------+
+|              |
++--------------+
+| --- ZARIZENI |
++--------------+
++----------------------------------+------------------------------+--------------------------------------------------------------------------+
+| sysName                          | sysObjectID                  | sysDescr                                                                 |
++----------------------------------+------------------------------+--------------------------------------------------------------------------+
+| pfsense-b1.lab.internal (SNMP v2)| .1.3.6.1.4.1.12325.1.1.2.1.1 | pfSense pfsense-b1.lab.internal 2.7.2-RELEASE FreeBSD 14.0-CURRENT amd64 |
+| pfsense-b2.lab.internal (SNMP v2)| .1.3.6.1.4.1.12325.1.1.2.1.1 | pfSense pfsense-b2.lab.internal 2.7.2-RELEASE FreeBSD 14.0-CURRENT amd64 |
++-------------------------+------------------------------+-----------------------------------------------------------------------------------+
+
+
+
+
++--------------+
+|              |
++--------------+
+| --- ROZHRANI |
++--------------+
++-------------------------+------------+---------------+------------------+---------------+--------------+-------------+-------+---------------+---------+----------+------------+-------------+
+| sysName                 | ifName     | ifAlias       | ifType           | ifAdminStatus | ifOperStatus | ifSpeed     | ifMtu | ifPhysAddress | in_kbps | out_kbps | ifInErrors | ifOutErrors |
++-------------------------+------------+---------------+------------------+---------------+--------------+-------------+-------+---------------+---------+----------+------------+-------------+
+| pfsense-b1.lab.internal | vtnet0     | vtnet0        | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc24117cb7f6  |     3.2 |      3.2 |          0 |           0 |
+| pfsense-b1.lab.internal | vtnet1     | vtnet1        | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc2411df0b63  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b1.lab.internal | vtnet2     | OPT1          | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc241116f7c0  |     0.3 |      0.5 |          0 |           0 |
+| pfsense-b1.lab.internal | enc0       | enc0          | wwanPP2          | down          | down         |        NULL |  1536 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b1.lab.internal | lo0        | lo0           | softwareLoopback | up            | up           |        NULL | 16384 | NULL          |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b1.lab.internal | pflog0     | pflog0        | ifPwType         | down          | down         |        NULL | 33152 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b1.lab.internal | pfsync0    | pfsync0       | ilan             | down          | down         |        NULL |  1500 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b1.lab.internal | vtnet1.10  | Users10       | l2vlan           | up            | up           | 10000000000 |  1500 | bc2411df0b63  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b1.lab.internal | vtnet1.20  | Guests20      | l2vlan           | up            | up           | 10000000000 |  1500 | bc2411df0b63  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b1.lab.internal | vtnet1.30  | Services30    | l2vlan           | up            | up           | 10000000000 |  1500 | bc2411df0b63  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b1.lab.internal | tun_wg0    | WG_VPN        | pip              | up            | up           |        NULL |  1420 | NULL          |     1.9 |      1.9 |          0 |           9 |
+| pfsense-b2.lab.internal | vtnet0     | WAN           | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc241196092c  |     3.2 |      3.2 |          0 |           0 |
+| pfsense-b2.lab.internal | vtnet1     | vtnet1        | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc241113a65c  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b2.lab.internal | vtnet2     | OPT1          | ethernetCsmacd   | up            | up           | 10000000000 |  1500 | bc2411329a21  |     1.0 |      1.2 |          0 |           0 |
+| pfsense-b2.lab.internal | enc0       | enc0          | wwanPP2          | down          | down         |        NULL |  1536 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b2.lab.internal | lo0        | lo0           | softwareLoopback | up            | up           |        NULL | 16384 | NULL          |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b2.lab.internal | pflog0     | pflog0        | ifPwType         | down          | down         |        NULL | 33152 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b2.lab.internal | pfsync0    | pfsync0       | ilan             | down          | down         |        NULL |  1500 | NULL          |    NULL |     NULL |          0 |           0 |
+| pfsense-b2.lab.internal | vtnet1.110 | Management110 | l2vlan           | up            | up           | 10000000000 |  1500 | bc241113a65c  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b2.lab.internal | vtnet1.120 | Services120   | l2vlan           | up            | up           | 10000000000 |  1500 | bc241113a65c  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b2.lab.internal | vtnet1.130 | Servers130    | l2vlan           | up            | up           | 10000000000 |  1500 | bc241113a65c  |     0.0 |      0.0 |          0 |           0 |
+| pfsense-b2.lab.internal | tun_wg0    | WG_VPN        | pip              | up            | up           |        NULL |  1420 | NULL          |     1.9 |      1.9 |          0 |           0 |
++-------------------------+------------+---------------+------------------+---------------+--------------+-------------+-------+---------------+---------+----------+------------+-------------+
+
+
+
+
++------------------------+
+|                        |
++------------------------+
+| --- SITE PRO DISCOVERY |
++------------------------+
++--------------------+
+| nets               |
++--------------------+
+| 192.168.0.202/32   |
+| 192.168.0.203/32   |
++--------------------+
+
+
+
+
++---------------+
+|               |
++---------------+
+| --- IP ADRESY |
++---------------+
++-------------------------+------------+---------------+----------------+
+| sysName                 | ifName     | ipv4_address  | ipv4_prefixlen |
++-------------------------+------------+---------------+----------------+
+| pfsense-b1.lab.internal | vtnet1.20  | 10.1.20.1     |             24 |
+| pfsense-b1.lab.internal | vtnet0     | 10.255.0.1    |             29 |
+| pfsense-b1.lab.internal | vtnet2     | 192.168.0.202 |             24 |
+| pfsense-b1.lab.internal | vtnet1.10  | 10.1.10.1     |             24 |
+| pfsense-b1.lab.internal | vtnet1.30  | 10.1.30.1     |             24 |
+| pfsense-b1.lab.internal | lo0        | 127.0.0.1     |              8 |
+| pfsense-b1.lab.internal | vtnet1     | 192.168.1.1   |             24 |
+| pfsense-b1.lab.internal | tun_wg0    | 10.255.100.1  |             30 |
+| pfsense-b2.lab.internal | vtnet1.110 | 10.2.110.1    |             24 |
+| pfsense-b2.lab.internal | vtnet1.130 | 10.2.130.1    |             24 |
+| pfsense-b2.lab.internal | lo0        | 127.0.0.1     |              8 |
+| pfsense-b2.lab.internal | vtnet1     | 192.168.1.1   |             24 |
+| pfsense-b2.lab.internal | tun_wg0    | 10.255.100.2  |             30 |
+| pfsense-b2.lab.internal | vtnet1.120 | 10.2.120.1    |             24 |
+| pfsense-b2.lab.internal | vtnet0     | 10.255.0.2    |             29 |
+| pfsense-b2.lab.internal | vtnet2     | 192.168.0.203 |             24 |
++-------------------------+------------+---------------+----------------+
+
+
+
+
++---------+
+|         |
++---------+
+| --- CPU |
++---------+
++-------------------------+-----------------+-----------------+
+| sysName                 | processor_descr | processor_usage |
++-------------------------+-----------------+-----------------+
+| pfsense-b1.lab.internal | cpu0: ACPI CPU  |               0 |
+| pfsense-b1.lab.internal | cpu1: ACPI CPU  |               0 |
+| pfsense-b2.lab.internal | cpu0: ACPI CPU  |               0 |
+| pfsense-b2.lab.internal | cpu1: ACPI CPU  |               0 |
++-------------------------+-----------------+-----------------+
+
+
+
+
++-----------+
+|           |
++-----------+
+| --- PAMET |
++-----------+
++-------------------------+----------------------------+---------------+--------------+--------------+
+| sysName                 | mempool_descr              | mempool_total | mempool_used | mempool_perc |
++-------------------------+----------------------------+---------------+--------------+--------------+
+| pfsense-b1.lab.internal | Real Memory Metrics        |    2088202240 |    362934272 |           17 |
+| pfsense-b1.lab.internal | Shared Real Memory Metrics |    2088202240 |     36573184 |            2 |
+| pfsense-b1.lab.internal | Swap:/dev/label/swap0      |     858648576 |            0 |            0 |
+| pfsense-b2.lab.internal | Real Memory Metrics        |    2088202240 |    360972288 |           17 |
+| pfsense-b2.lab.internal | Shared Real Memory Metrics |    2088202240 |     36593664 |            2 |
+| pfsense-b2.lab.internal | Swap:/dev/label/swap0      |     858648576 |            0 |            0 |
++-------------------------+----------------------------+---------------+--------------+--------------+
+
+
+
+
++-----------+
+|           |
++-----------+
+| --- DISKY |
++-----------+
++-------------------------+------------------------------------------------+--------------+--------------+--------------+
+| sysName                 | storage_descr                                  | storage_size | storage_used | storage_perc |
++-------------------------+------------------------------------------------+--------------+--------------+--------------+
+| pfsense-b1.lab.internal | /, type: ufs, dev: /dev/ufsid/6afba404c41a48d4 |  15591038976 |   1831387136 |           12 |
+| pfsense-b1.lab.internal | /var/run, type: tmpfs, dev: tmpfs              |      4194304 |       122880 |            3 |
+| pfsense-b2.lab.internal | /, type: ufs, dev: /dev/ufsid/6afba404c41a48d4 |  15591038976 |   1831051264 |           12 |
+| pfsense-b2.lab.internal | /var/run, type: tmpfs, dev: tmpfs              |      4194304 |       126976 |            3 |
++-------------------------+------------------------------------------------+--------------+--------------+--------------+
+
+
+
+
++----------------+
+|                |
++----------------+
+| --- DOSTUPNOST |
++----------------+
++-------------------------+----------+-------------------+
+| sysName                 | duration | availability_perc |
++-------------------------+----------+-------------------+
+| pfsense-b1.lab.internal |    86400 |        100.000000 |
+| pfsense-b1.lab.internal |   604800 |        100.000000 |
+| pfsense-b1.lab.internal |  2592000 |        100.000000 |
+| pfsense-b1.lab.internal | 31536000 |        100.000000 |
+| pfsense-b2.lab.internal |    86400 |        100.000000 |
+| pfsense-b2.lab.internal |   604800 |         99.933000 |
+| pfsense-b2.lab.internal |  2592000 |         99.933000 |
+| pfsense-b2.lab.internal | 31536000 |         99.933000 |
++-------------------------+----------+-------------------+
+
+
+
+
++-------------------+
+|                   |
++-------------------+
+| --- UDALOSTI (50) |
++-------------------+
++---------------------+-------------------------+-----------+--------------------------------------------------------------+
+| datetime            | sysName                 | type      | message                                                      |
++---------------------+-------------------------+-----------+--------------------------------------------------------------+
+| 2026-12-28 16:40:04 | pfsense-b1.lab.internal | reboot    | Device rebooted after 4 hours 48 minutes -> 274s             |
+| 2026-12-28 16:40:04 | pfsense-b2.lab.internal | reboot    | Device rebooted after 4 hours 47 minutes 54 seconds -> 278s  |
+| 2026-12-28 11:45:03 | pfsense-b2.lab.internal | reboot    | Device rebooted after 1 hour 30 minutes 27 seconds -> 171s   |
+| 2026-12-28 11:45:03 | pfsense-b1.lab.internal | reboot    | Device rebooted after 1 hour 30 minutes 34 seconds -> 177s   |
+| 2026-12-28 10:15:03 | pfsense-b2.lab.internal | up        | Device status changed to Up from snmp check.                 |
+| 2026-12-28 10:15:03 | pfsense-b2.lab.internal | reboot    | Device rebooted after 15 hours 54 minutes 48 seconds -> 332s |
+| 2026-12-28 10:10:12 | pfsense-b2.lab.internal | down      | Device status changed to Down from snmp check.               |
+| 2026-12-28 10:10:10 | pfsense-b1.lab.internal | reboot    | Device rebooted after 15 hours 54 minutes 56 seconds -> 41s  |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifDescr:  -> tun_wg0                                         |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifDescr:  -> tun_wg0                                         |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifAlias:  -> WG_VPN                                          |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifAlias:  -> WG_VPN                                          |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifOperStatus:  -> up                                         |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifOperStatus:  -> up                                         |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifMtu:  -> 1420                                              |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1420                                              |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifType:  -> pip                                              |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifType:  -> pip                                              |
+| 2026-12-27 09:50:04 | pfsense-b1.lab.internal | interface | ifConnectorPresent:  -> false                                |
+| 2026-12-27 09:50:04 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> false                                |
+| 2026-12-27 09:50:03 | pfsense-b1.lab.internal | reboot    | Device rebooted after 12 hours 49 minutes 27 seconds -> 289s |
+| 2026-12-27 09:50:03 | pfsense-b2.lab.internal | reboot    | Device rebooted after 12 hours 49 minutes 22 seconds -> 290s |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1500                                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifSpeed: 0 bps -> 10 Gbps                                    |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifPhysAddress:  -> bc241196092c                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> true                                 |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1500                                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifSpeed: 0 bps -> 10 Gbps                                    |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifPhysAddress:  -> bc241113a65c                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> true                                 |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1500                                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifSpeed: 0 bps -> 10 Gbps                                    |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifPhysAddress:  -> bc2411329a21                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> true                                 |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> down                                      |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1536                                              |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> false                                |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> up                                        |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 16384                                             |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> false                                |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> down                                      |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 33152                                             |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifConnectorPresent:  -> false                                |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifAdminStatus:  -> down                                      |
+| 2026-12-26 13:40:03 | pfsense-b2.lab.internal | interface | ifMtu:  -> 1500                                              |
++---------------------+-------------------------+-----------+--------------------------------------------------------------+

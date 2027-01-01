@@ -1,0 +1,82 @@
+
+### lsblk -o NAME,SIZE,TYPE,FSTYPE,PARTLABEL,MOUNTPOINT /dev/disk/by-id/ata-WD_Blue_SATA_SA510_2.5_1TB_SSD_2547GSD00391
+NAME     SIZE TYPE FSTYPE     PARTLABEL MOUNTPOINT
+sdc    931.5G disk                      
+├─sdc1   400G part ext4       pbs       
+└─sdc2 531.5G part zfs_member zfs       
+
+### sgdisk -p /dev/disk/by-id/ata-WD_Blue_SATA_SA510_2.5_1TB_SSD_2547GSD00391
+Disk /dev/disk/by-id/ata-WD_Blue_SATA_SA510_2.5_1TB_SSD_2547GSD00391: 1953525168 sectors, 931.5 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): 4372AFD9-6ABE-B24B-8ADC-0D909E77F71D
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 2048, last usable sector is 1953525134
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048       838862847   400.0 GiB   8300  pbs
+   2       838862848      1953525134   531.5 GiB   BF01  zfs
+
+### zpool status zfsdata
+  pool: zfsdata
+ state: ONLINE
+config:
+
+	NAME                                                     STATE     READ WRITE CKSUM
+	zfsdata                                                  ONLINE       0     0     0
+	  ata-WD_Blue_SATA_SA510_2.5_1TB_SSD_2547GSD00391-part2  ONLINE       0     0     0
+
+errors: No known data errors
+
+### zpool list zfsdata
+NAME      SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
+zfsdata   528G  2.60G   525G        -         -     0%     0%  1.00x    ONLINE  -
+
+### zpool get ashift zfsdata
+NAME     PROPERTY  VALUE   SOURCE
+zfsdata  ashift    12      local
+
+### zfs list -t all -r zfsdata
+NAME                             USED  AVAIL  REFER  MOUNTPOINT
+zfsdata                         2.60G   509G    96K  /zfsdata
+zfsdata/subvol-204-disk-0        368M  7.64G   365M  /zfsdata/subvol-204-disk-0
+zfsdata/subvol-204-disk-0@Test  2.72M      -   365M  -
+zfsdata/vm-103-disk-0           2.23G   509G  2.23G  -
+
+### zfs get compression zfsdata
+NAME     PROPERTY     VALUE           SOURCE
+zfsdata  compression  lz4             local
+
+### zpool history zfsdata
+History for 'zfsdata':
+2026-12-22.21:39:28 zpool create -o ashift=12 -O compression=lz4 zfsdata /dev/disk/by-id/ata-WD_Blue_SATA_SA510_2.5_1TB_SSD_2547GSD00391-part2
+2026-12-23.11:08:32 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-23.11:11:50 zfs create -o acltype=posixacl -o xattr=sa -o refquota=8388608k zfsdata/subvol-204-disk-0
+2026-12-23.11:12:53 zfs snapshot zfsdata/subvol-204-disk-0@Test
+2026-12-23.11:13:10 zfs rollback zfsdata/subvol-204-disk-0@Test
+2026-12-23.11:13:20 zfs rollback zfsdata/subvol-204-disk-0@Test
+2026-12-23.11:24:45 zfs rollback zfsdata/subvol-204-disk-0@Test
+2026-12-23.11:26:30 zfs rollback zfsdata/subvol-204-disk-0@Test
+2026-12-23.11:36:37 zfs rollback zfsdata/subvol-204-disk-0@Test
+2026-12-23.13:16:44 zfs create -o acltype=posixacl -o xattr=sa -o refquota=8388608k zfsdata/subvol-299-disk-0
+2026-12-23.15:50:01 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-23.15:55:41 zfs destroy -r zfsdata/subvol-299-disk-0
+2026-12-24.12:36:55 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-24.22:58:59 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-25.13:54:22 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-25.16:46:50 zfs create -s -V 41943040k zfsdata/vm-103-disk-0
+2026-12-26.11:25:16 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-27.09:44:53 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-28.10:09:10 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-28.11:41:48 zpool import -c /etc/zfs/zpool.cache -aN
+2026-12-28.16:35:08 zpool import -c /etc/zfs/zpool.cache -aN
+
+
+### pvesm status
+Name              Type     Status           Total            Used       Available        %
+PBS-Backup         pbs     active       411725296         4151756       386585644    1.01%
+local              dir     active        98497780         6598352        86849880    6.70%
+local-lvm      lvmthin     active       832884736        16074675       816810060    1.93%
+zfs-data       zfspool     active       536477696         2727996       533749700    0.51%
